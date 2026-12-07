@@ -130,7 +130,7 @@ class Record(RecordBase):
         not yet been published, we create the record.
 
         The caller is responsible for registering the internal persistent
-        identifiers (see ``register()``).
+        identifiers (see `register()`).
         """
         if draft.is_published:
             record = cls.get_record(draft.id)
@@ -254,22 +254,25 @@ class Draft(Record):
 
     @classmethod
     def cleanup_drafts(cls, td, search_gc_deletes=60, max_drafts=1000):
-        """Hard delete up to ``max_drafts`` soft-deleted drafts; return how many.
+        """Hard delete up to `max_drafts` soft-deleted drafts; return how many.
 
         The soft-deleted drafts in the last timedelta span of time won't be deleted,
         including `search_gc_deletes` seconds timedelta. This ensures that only
         drafts fully removed from the search cluster can be hard-deleted (e.g. when
         `td` is very short), avoiding search conflicts.
 
-        At most ``max_drafts`` drafts are processed, so peak memory stays bounded.
+        At most `max_drafts` drafts are processed, so peak memory stays bounded.
         The caller drives the loop (call until this returns 0) and owns the
-        transaction; see ``RecordService.cleanup_drafts``.
+        transaction; see `RecordService.cleanup_drafts`.
 
-        :param int search_gc_deletes: time in seconds, corresponding to the search cluster
-            setting `index.gc_deletes` (see https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete.html#delete-versioning),
-            default to 60 seconds. Search cluster caches deleted documents for `index.gc_deletes` seconds.
-        :param int max_drafts: maximum number of drafts to delete in this call.
-        :returns: number of drafts hard-deleted (0 when none remain).
+        Args:
+            search_gc_deletes (int): time in seconds, corresponding to the search cluster
+                setting `index.gc_deletes` (see https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete.html#delete-versioning),
+                default to 60 seconds. Search cluster caches deleted documents for `index.gc_deletes` seconds.
+            max_drafts (int): maximum number of drafts to delete in this call.
+
+        Returns:
+            int: number of drafts hard-deleted (0 when none remain).
         """
         timestamp = (
             datetime.now(timezone.utc) - td - timedelta(seconds=search_gc_deletes)

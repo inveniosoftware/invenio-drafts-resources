@@ -7,7 +7,7 @@
 [project]
 name = "invenio-drafts-resources"
 description = "Invenio Drafts Resources module to create REST APIs"
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 authors = [
@@ -66,7 +66,6 @@ tests = [
   "invenio-users-resources>=14.0.0,<15.0.0",
   "pytest-black>=0.6.0",
   "pytest-invenio>=4.0.0,<5.0.0",
-  "sphinx>=4.5.0",
 ]
 
 [build-system]
@@ -126,7 +125,7 @@ profile = "black"
 add_ignore = "D401"
 
 [tool.pytest.ini_options]
-addopts = '--black --isort --pydocstyle --doctest-glob="*.rst" --doctest-modules --cov=invenio_drafts_resources --cov-report=term-missing'
+addopts = '--black --isort --pydocstyle --doctest-modules --cov=invenio_drafts_resources --cov-report=term-missing'
 testpaths = "tests invenio_drafts_resources"
 live_server_scope = "module"
 

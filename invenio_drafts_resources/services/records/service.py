@@ -350,7 +350,8 @@ class RecordService(RecordServiceBase):
     def edit(self, identity, id_, uow=None, expand=False):
         """Create a new revision or a draft for an existing record.
 
-        :param id_: record PID value.
+        Args:
+            id_: record PID value.
         """
         # Draft exists - return it
         try:
@@ -699,17 +700,18 @@ class RecordService(RecordServiceBase):
     ):
         """Hard delete of soft deleted drafts.
 
-        Each batch of ``batch_size`` drafts is its own unit of work, so peak memory
+        Each batch of `batch_size` drafts is its own unit of work, so peak memory
         stays bounded and progress is committed incrementally (a crash mid-run keeps
-        whatever was already deleted). ``uow`` is accepted for signature
+        whatever was already deleted). `uow` is accepted for signature
         compatibility but ignored: cleanup owns its own per-batch transactions.
 
-        :param int timedelta: timedelta that should pass since
-            the last update of the draft in order to be hard deleted.
-        :param int search_gc_deletes: time in seconds, corresponding to the search cluster
-            setting `index.gc_deletes` (see https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete.html#delete-versioning),
-            default to 60 seconds. Search cluster caches deleted documents for `index.gc_deletes` seconds.
-        :param int batch_size: number of drafts to delete per batch (bounds memory).
+        Args:
+            timedelta (timedelta): timedelta that should pass since
+                the last update of the draft in order to be hard deleted.
+            search_gc_deletes (int): time in seconds, corresponding to the search cluster
+                setting `index.gc_deletes` (see https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete.html#delete-versioning),
+                default to 60 seconds. Search cluster caches deleted documents for `index.gc_deletes` seconds.
+            batch_size (int): number of drafts to delete per batch (bounds memory).
         """
         while True:
             with UnitOfWork() as batch_uow:
@@ -729,9 +731,8 @@ class RecordService(RecordServiceBase):
         Records will be retrieved from search engine and current versions re-indexed first.
         The latest version of a record is reindexed twice, but we trade that off for the guarantee that it also gets re-indexed first.
 
-        .. warning::
-
-            this service call should only be used during asynchronous calls (e.g. not inside a HTTP request context), since ``search.sync()`` might take some time.
+        Warning:
+            this service call should only be used during asynchronous calls (e.g. not inside a HTTP request context), since `search.sync()` might take some time.
         """
         self.require_permission(identity, "manage")
 

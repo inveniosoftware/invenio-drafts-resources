@@ -17,11 +17,12 @@ class ParentRecordCommitOp(RecordCommitOp):
     ):
         """Initialize the parent record commit operation.
 
-        :params indexer_context: a dict containing record/draft cls and indexers,
-            or service. Expected keys: `record_cls, draft_cls, indexer, draft_indexer`.
-            `None` if indexing disabled.
-        :params bulk_index: if ``True`` will send to bulk indexing queue. Otherwise will
-            index synchronously.
+        Args:
+            indexer_context: a dict containing record/draft cls and indexers,
+                or service. Expected keys: `record_cls, draft_cls, indexer, draft_indexer`.
+                `None` if indexing disabled.
+            bulk_index: if `True` will send to bulk indexing queue. Otherwise will
+                index synchronously.
         """
         super().__init__(parent, indexer=None)
         self._indexer_context = indexer_context

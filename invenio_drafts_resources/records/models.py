@@ -18,10 +18,10 @@ class ParentRecordMixin:
 
     Usage:
 
-    .. code-block:: python
-
-        class MyRecord(db.Model, RecordMetadataBase, ParentRecordMixin):
-            __parent_record_model__ = ParentRecordMetadata
+    ```python
+    class MyRecord(db.Model, RecordMetadataBase, ParentRecordMixin):
+        __parent_record_model__ = ParentRecordMetadata
+    ```
     """
 
     __parent_record_model__ = None
@@ -54,12 +54,12 @@ class ParentRecordStateMixin:
 
     Usage:
 
-    .. code-block:: python
-
-        class MyParentState(db.Model, ParentRecordState):
-            __parent_record_model__ = MyParentRecord
-            __draft_model__ = MyDraft
-            __record_model__ = MyRecord
+    ```python
+    class MyParentState(db.Model, ParentRecordState):
+        __parent_record_model__ = MyParentRecord
+        __draft_model__ = MyDraft
+        __record_model__ = MyRecord
+    ```
     """
 
     __parent_record_model__ = None

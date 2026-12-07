@@ -261,12 +261,12 @@ class VersionsField(SystemField):
 
         Called when the field is accessed, e.g:
 
-        .. code-block:: python
-
-            # Access by object
-            record.versions
-            # Access by object
-            Record.versions
+        ```python
+        # Access by object
+        record.versions
+        # Access by object
+        Record.versions
+        ```
         """
         if record is None:
             # access by class
@@ -279,8 +279,8 @@ class VersionsField(SystemField):
 
         Called when a value is assigned to the field, e.g.:
 
-        .. code-block:: python
-
-            record.versions = <obj>
+        ```python
+        record.versions = <obj>
+        ```
         """
         self.set_obj(record, obj)

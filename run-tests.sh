@@ -49,7 +49,6 @@ if [[ ${keep_services} -eq 0 ]]; then
 fi
 
 pybabel extract -F pyproject.toml invenio_drafts_resources --output-file /dev/null
-python -m sphinx.cmd.build -qnNW docs docs/_build/html
 eval "$(docker-services-cli up --db ${DB:-postgresql} --search ${SEARCH:-opensearch} --env)"
 # Note: expansion of pytest_args looks like below to not cause an unbound
 # variable error when 1) "nounset" and 2) the array is empty.

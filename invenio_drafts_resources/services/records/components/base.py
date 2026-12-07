@@ -269,8 +269,9 @@ class BaseRecordFilesComponent(ServiceComponent, _BaseRecordFilesComponent):
     def delete_draft(self, identity, draft=None, record=None, force=False):
         """Delete files associated with a draft.
 
-        :param force: If force is True, it means that the draft is being force
-            deleted instead of soft deleted (i.e. an unpublished draft).
+        Args:
+            force: If force is True, it means that the draft is being force
+                deleted instead of soft deleted (i.e. an unpublished draft).
         """
         draft_files = self.get_record_files(draft)
 
