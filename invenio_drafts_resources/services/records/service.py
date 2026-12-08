@@ -360,7 +360,7 @@ class RecordService(RecordServiceBase):
             return self.result_item(
                 self, identity, draft, links_tpl=self.links_item_tpl
             )
-        except (NoResultFound, PIDDoesNotExistError):
+        except NoResultFound, PIDDoesNotExistError:
             # We catch PIDDoesNotExistError because a published record with
             # a soft-deleted draft will raise this error. The lines below
             # will catch the case that a id does not exists and raise a
